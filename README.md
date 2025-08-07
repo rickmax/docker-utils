@@ -1,74 +1,95 @@
 # Docker Utils
 
-Conjunto de serviços úteis para desenvolvimento em Docker Compose.
+A collection of useful services for development with Docker Compose.
 
-## Serviços Disponíveis
+## Why This Project?
 
-### Bancos de Dados
-- **PostgreSQL 17** - Porta: 5432
-- **MySQL 8** - Porta: 3306
-- **MongoDB 7** - Porta: 27017
-- **Redis 7** - Porta: 6379
-- **SQL Server 2022** - Porta: 1433
-- **ElasticSearch 8.11** - Porta: 9200
+As developers, we constantly need various services for our projects: databases, caches, message queues, email testing, and more. Instead of installing each service individually on our machine or creating multiple Docker Compose files for each project, **Docker Utils** provides a centralized, ready-to-use collection of development services.
 
-### Ferramentas de Email
+### Problems This Solves
+
+- ⚡ **Quick Setup**: Start any service with a single command
+- 🧹 **Clean Environment**: No need to install services directly on your machine
+- 🔄 **Consistent Configuration**: Same setup across different projects and team members  
+- 💾 **Data Persistence**: Your data is preserved between restarts
+- 🌐 **Multiple Projects**: One setup serves multiple development projects
+- 🛠 **Complete Toolset**: Includes web interfaces for easy management
+
+### Perfect For
+
+- **Rapid Prototyping**: Test ideas quickly without complex setup
+- **Learning**: Experiment with different technologies safely
+- **Team Development**: Ensure everyone uses the same service versions
+- **Microservices**: All the infrastructure you need in one place
+- **Integration Testing**: Test against real services, not mocks
+
+## Available Services
+
+### Databases
+- **PostgreSQL 17** - Port: 5432
+- **MySQL 8** - Port: 3306
+- **MongoDB 7** - Port: 27017
+- **Redis 7** - Port: 6379
+- **SQL Server 2022** - Port: 1433
+- **ElasticSearch 8.11** - Port: 9200
+
+### Email Tools
 - **MailCatcher** - SMTP: 1025, Web: 1080
 
-### Filas e Mensageria
-- **RabbitMQ** - Porta: 5672, Management: 15672
+### Queues and Messaging
+- **RabbitMQ** - Port: 5672, Management: 15672
 
-### Armazenamento
+### Storage
 - **MinIO** (S3 Compatible) - API: 9000, Console: 9001
 
-### Emuladores
-- **LocalStack** (AWS Services) - Porta: 4566
+### Emulators
+- **LocalStack** (AWS Services) - Port: 4566
 
-### Interfaces Web
-- **Adminer** - Porta: 8080 (MySQL, PostgreSQL, SQL Server)
-- **RedisInsight** - Porta: 8001 (Redis)
-- **Mongo Express** - Porta: 8081 (MongoDB)
-- **Kibana** - Porta: 5601 (ElasticSearch)
+### Web Interfaces
+- **Adminer** - Port: 8080 (MySQL, PostgreSQL, SQL Server)
+- **RedisInsight** - Port: 8001 (Redis)
+- **Mongo Express** - Port: 8081 (MongoDB)
+- **Kibana** - Port: 5601 (ElasticSearch)
 
-## Como Usar
+## How to Use
 
-1. Clone ou copie este projeto:
+1. Clone this project:
 ```bash
-git clone <url-do-repositorio>
+git clone https://github.com/rickmax/docker-utils.git
 cd docker-utils
 ```
 
-2. Copie o arquivo de ambiente:
+2. Copy the environment file:
 ```bash
 cp .env.example .env
 ```
 
-3. Edite o arquivo `.env` com suas configurações (opcional)
+3. Edit the `.env` file with your settings (optional)
 
-4. Inicie os serviços que precisa:
+4. Start the services you need:
 ```bash
-# Iniciar todos os serviços
+# Start all services
 docker-compose up -d
 
-# Iniciar apenas serviços específicos
+# Start only specific services
 docker-compose up -d postgres redis
 
-# Ver logs
-docker-compose logs -f [nome-do-serviço]
+# View logs
+docker-compose logs -f [service-name]
 
-# Parar todos os serviços
+# Stop all services
 docker-compose down
 
-# Remover volumes (limpar dados)
+# Remove volumes (clean data)
 docker-compose down -v
 ```
 
-### Exemplos por Serviço
+### Service Examples
 
-Cada serviço tem um nome específico que você pode usar:
+Each service has a specific name you can use:
 
 ```bash
-# Bancos de dados
+# Databases
 docker-compose up -d postgres          # PostgreSQL
 docker-compose up -d mysql             # MySQL
 docker-compose up -d mongodb           # MongoDB
@@ -76,72 +97,72 @@ docker-compose up -d redis             # Redis
 docker-compose up -d sqlserver         # SQL Server
 docker-compose up -d elasticsearch     # ElasticSearch
 
-# Ferramentas e interfaces
-docker-compose up -d adminer           # Interface web para bancos
-docker-compose up -d redis-insight     # Interface para Redis
-docker-compose up -d mongo-express     # Interface para MongoDB
-docker-compose up -d kibana            # Interface para ElasticSearch
-docker-compose up -d mailcatcher       # Capturador de emails
+# Tools and interfaces
+docker-compose up -d adminer           # Web interface for databases
+docker-compose up -d redis-insight     # Redis interface
+docker-compose up -d mongo-express     # MongoDB interface
+docker-compose up -d kibana            # ElasticSearch interface
+docker-compose up -d mailcatcher       # Email catcher
 
-# Mensageria e armazenamento
+# Messaging and storage
 docker-compose up -d rabbitmq          # RabbitMQ
 docker-compose up -d minio             # MinIO (S3)
-docker-compose up -d localstack        # Emulador AWS
+docker-compose up -d localstack        # AWS emulator
 
-# Combinações úteis
-docker-compose up -d postgres redis                    # Bancos principais
+# Useful combinations
+docker-compose up -d postgres redis                    # Main databases
 docker-compose up -d postgres adminer                  # PostgreSQL + interface
 docker-compose up -d mongodb mongo-express             # MongoDB + interface
 docker-compose up -d elasticsearch kibana              # ElasticSearch + Kibana
-docker-compose up -d rabbitmq mailcatcher              # Mensageria + email
+docker-compose up -d rabbitmq mailcatcher              # Messaging + email
 
-# Gerenciamento individual
-docker-compose logs -f postgres                        # Ver logs do PostgreSQL
-docker-compose stop redis                              # Parar apenas Redis
-docker-compose restart mongodb                         # Reiniciar MongoDB
-docker-compose down postgres                           # Remover PostgreSQL
+# Individual management
+docker-compose logs -f postgres                        # View PostgreSQL logs
+docker-compose stop redis                              # Stop only Redis
+docker-compose restart mongodb                         # Restart MongoDB
+docker-compose down postgres                           # Remove PostgreSQL
 ```
 
-## Conexões
+## Connections
 
 ### PostgreSQL
 - Host: localhost
-- Porta: 5432
-- Usuário: postgres
-- Senha: postgres
+- Port: 5432
+- User: postgres
+- Password: postgres
 - Database: postgres
 
 ### MySQL
 - Host: localhost
-- Porta: 3306
-- Usuário root: root / root
-- Usuário normal: mysql / mysql
+- Port: 3306
+- Root user: root / root
+- Regular user: mysql / mysql
 - Database: mysql
 
 ### MongoDB
 - Host: localhost
-- Porta: 27017
-- Usuário: root
-- Senha: mongodb
+- Port: 27017
+- User: root
+- Password: mongodb
 - Database: mongodb
 
 ### Redis
 - Host: localhost
-- Porta: 6379
-- Sem autenticação por padrão
+- Port: 6379
+- No authentication by default
 
 ### SQL Server
 - Host: localhost
-- Porta: 1433
-- Usuário: sa
-- Senha: SqlServer@2024
+- Port: 1433
+- User: sa
+- Password: SqlServer@2024
 
 ### RabbitMQ
 - Host: localhost
-- Porta: 5672
+- Port: 5672
 - Management: http://localhost:15672
-- Usuário: rabbitmq
-- Senha: rabbitmq
+- User: rabbitmq
+- Password: rabbitmq
 
 ### MailCatcher
 - SMTP: localhost:1025
@@ -155,9 +176,9 @@ docker-compose down postgres                           # Remover PostgreSQL
 
 ### LocalStack
 - Endpoint: http://localhost:4566
-- Serviços: S3, DynamoDB, SQS, SNS, Lambda
+- Services: S3, DynamoDB, SQS, SNS, Lambda
 
-## Interfaces Web
+## Web Interfaces
 
 - **Adminer**: http://localhost:8080
 - **RedisInsight**: http://localhost:8001
@@ -167,24 +188,24 @@ docker-compose down postgres                           # Remover PostgreSQL
 - **MinIO Console**: http://localhost:9001
 - **MailCatcher**: http://localhost:1080
 
-## Uso em Projetos
+## Usage in Projects
 
-Para usar em seus projetos, você pode:
+To use in your projects, you can:
 
-1. **Referência Externa**: Aponte suas aplicações para `localhost` nas portas correspondentes
+1. **External Reference**: Point your applications to `localhost` on the corresponding ports
 
-2. **Docker Network**: Conecte seu projeto à rede `docker-utils-network`:
+2. **Docker Network**: Connect your project to the `docker-utils-network`:
 ```yaml
-# No docker-compose.yml do seu projeto
+# In your project's docker-compose.yml
 networks:
   default:
     external:
       name: docker-utils_docker-utils-network
 ```
 
-3. **Extend**: Use este compose como base:
+3. **Extend**: Use this compose as a base:
 ```yaml
-# docker-compose.yml do seu projeto
+# Your project's docker-compose.yml
 version: '3.8'
 
 services:
@@ -201,26 +222,26 @@ networks:
     external: true
 ```
 
-## Dicas
+## Tips
 
-- Use variáveis de ambiente para não expor senhas em produção
-- Cada serviço tem health checks configurados
-- Os dados são persistidos em volumes nomeados
-- Para resetar um banco, remova o volume: `docker-compose down -v`
-- Verifique os logs se algum serviço não iniciar: `docker-compose logs [serviço]`
+- Use environment variables to avoid exposing passwords in production
+- Each service has health checks configured
+- Data is persisted in named volumes
+- To reset a database, remove the volume: `docker-compose down -v`
+- Check logs if any service fails to start: `docker-compose logs [service]`
 
-## Requisitos
+## Requirements
 
 - Docker 20.10+
 - Docker Compose 2.0+
-- Mínimo 4GB RAM disponível (para todos os serviços)
-- Espaço em disco para volumes
+- Minimum 4GB RAM available (for all services)
+- Disk space for volumes
 
-## Compatibilidade
+## Compatibility
 
-Este projeto é **multiplataforma** e funciona em:
+This project is **cross-platform** and works on:
 - ✅ **Windows** (Docker Desktop)
 - ✅ **macOS** (Docker Desktop) 
 - ✅ **Linux** (Docker Engine/Docker Desktop)
 
-Todas as imagens Docker utilizadas são oficiais e suportam múltiplas arquiteturas (x86_64, ARM64).
+All Docker images used are official and support multiple architectures (x86_64, ARM64).
