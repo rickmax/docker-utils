@@ -21,6 +21,26 @@ services:
       timeout: 5s
       retries: 5
 
+  # PostgreSQL 19 (para compatibilidade com dumps mais recentes)
+  postgres19:
+    image: postgres:19
+    container_name: docker-utils-postgres19
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+    ports:
+      - "${POSTGRES19_PORT:-5433}:5432"
+    volumes:
+      - postgres19_data:/var/lib/postgresql/data
+    networks:
+      - docker-utils-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   # Redis
   redis:
     image: redis:7-alpine
@@ -110,7 +130,7 @@ services:
     networks:
       - docker-utils-network
 
-  # Adminer (Interface web para bancos de dados)
+  # Adminer (Web interface for databases)
   adminer:
     image: adminer:latest
     container_name: docker-utils-adminer
@@ -126,7 +146,7 @@ services:
       - mysql
       - sqlserver
 
-  # RedisInsight (Interface web para Redis)
+  # RedisInsight (Web interface for Redis)
   redis-insight:
     image: redislabs/redisinsight:latest
     container_name: docker-utils-redis-insight
@@ -139,7 +159,7 @@ services:
     depends_on:
       - redis
 
-  # Mongo Express (Interface web para MongoDB)
+  # Mongo Express (Web interface for MongoDB)
   mongo-express:
     image: mongo-express:latest
     container_name: docker-utils-mongo-express
@@ -177,7 +197,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # Kibana (Interface para ElasticSearch)
+  # Kibana (Interface for ElasticSearch)
   kibana:
     image: docker.elastic.co/kibana/kibana:8.11.3
     container_name: docker-utils-kibana
@@ -210,7 +230,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # MinIO (Alternativa ao S3)
+  # MinIO (S3 Alternative)
   minio:
     image: minio/minio:latest
     container_name: docker-utils-minio
@@ -231,7 +251,7 @@ services:
       timeout: 5s
       retries: 5
 
-  # LocalStack (Emulador de serviços AWS)
+  # LocalStack (AWS Services Emulator)
   localstack:
     image: localstack/localstack:latest
     container_name: docker-utils-localstack
@@ -258,6 +278,7 @@ volumes:
   rabbitmq_data:
   minio_data:
   localstack_data:
+  postgres19_data:
 
 networks:
   docker-utils-network:
